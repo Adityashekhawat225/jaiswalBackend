@@ -7,7 +7,7 @@ import { buildEnquiryEmail } from './templates/enquiry-email.js'
 const valid = { name: 'Test Customer', phone: '9876543210', area: 'Jaipur', subject: 'RO service', message: 'Filter replacement' }
 
 async function withServer(sendEnquiry, run) {
-  const server = createApp({ sendEnquiry, allowedOrigins: ['http://localhost:5173'] }).listen(0, '127.0.0.1')
+  const server = createApp({ sendEnquiry }).listen(0, '127.0.0.1')
   await new Promise(resolve => server.once('listening', resolve))
   try {
     const url = `http://127.0.0.1:${server.address().port}/api/enquiries`
@@ -45,12 +45,30 @@ test('all five service bookings carry selected service, price and customer detai
   })
 })
 
-test('invalid input and untrusted origins do not send email', async () => {
+test('invalid input does not send email', async () => {
   await withServer(async () => assert.fail('Must not send'), async post => {
     for (const invalid of [{ ...valid, phone: '123' }, { ...valid, name: ' ' }, { ...valid, subject: 'RO\r\nBcc: spam' }, { ...valid, message: 'x'.repeat(1001) }]) {
       assert.equal((await post(invalid)).status, 400)
     }
-    assert.equal((await post(valid, { headers: { 'Content-Type': 'application/json', Origin: 'https://untrusted.example' } })).status, 403)
+  })
+})
+
+test('all origins can submit enquiries and JSON preflights do not send email', async () => {
+  let sent = 0
+  await withServer(async () => { sent++ }, async post => {
+    for (const origin of ['http://localhost:5173', 'https://dhanlaxmiro.services', 'https://another-site.example']) {
+      const preflight = await post(null, { method: 'OPTIONS', body: undefined, headers: {
+        Origin: origin, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type',
+      } })
+      assert.equal(preflight.status, 204)
+      assert.equal(preflight.headers.get('access-control-allow-origin'), '*')
+      assert.match(preflight.headers.get('access-control-allow-methods'), /POST/)
+      assert.match(preflight.headers.get('access-control-allow-headers'), /Content-Type/i)
+      const response = await post(valid, { headers: { 'Content-Type': 'application/json', Origin: origin } })
+      assert.equal(response.status, 200)
+      assert.equal(response.headers.get('access-control-allow-origin'), '*')
+    }
+    assert.equal(sent, 3)
   })
 })
 
@@ -58,6 +76,7 @@ test('SMTP failure returns an error without exposing credentials', async () => {
   await withServer(async () => { throw Object.assign(new Error('private credentials'), { code: 'EAUTH' }) }, async post => {
     const response = await post(valid)
     assert.equal(response.status, 502)
+    assert.equal(response.headers.get('access-control-allow-origin'), '*')
     assert.doesNotMatch(await response.text(), /private credentials/)
   })
 })

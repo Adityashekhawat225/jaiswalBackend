@@ -58,6 +58,21 @@ test('duplicate paths consolidate in one permanent redirect without losing query
   })
 })
 
+test('every page supports direct loads and refreshed URL aliases', async () => {
+  await withWebsite(async get => {
+    for (const route of metadata.pages.filter(route => route !== '/')) {
+      for (const alias of [route.slice(0, -1), route + 'index.html']) {
+        const redirect = await get(alias + '?source=refresh')
+        assert.equal(redirect.status, 308, alias)
+        assert.equal(redirect.headers.get('location'), route + '?source=refresh')
+        const page = await get(redirect.headers.get('location'))
+        assert.equal(page.status, 200, alias)
+        assert.match(await page.text(), /<h1[\s>]/)
+      }
+    }
+  })
+})
+
 test('public HTTP and www hosts redirect to HTTPS canonical host; local development does not', async () => {
   await withWebsite(async (get) => {
     const host = new URL(metadata.origin).hostname
