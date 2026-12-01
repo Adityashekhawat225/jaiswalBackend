@@ -39,7 +39,7 @@ export function buildEnquiryEmail(
   const safeReference = escapeHtml(reference)
   const mobile = record.phone.replace(/\D/g, '')
   const phoneLink = /^[6-9]\d{9}$/.test(mobile) ? `+91${mobile}` : ''
-  const whatsappLink = `https://wa.me/${phoneLink.replace('+', '')}?text=${encodeURIComponent(`Hello ${record.name}, this is Dhanlaxmi RO. We received your enquiry about ${record.subject}.`)}`
+  const whatsappLink = `https://wa.me/${phoneLink.replace('+', '')}?text=${encodeURIComponent(`Hello ${record.name}, this is New Jaiswal Technology. We received your enquiry about ${record.subject}.`)}`
 
   return {
     subject: `New enquiry | ${record.subject} | ${reference}`,
@@ -61,7 +61,7 @@ export function buildEnquiryEmail(
       '',
       'Next step: Contact the customer to confirm their requirement, service availability and charges.',
       'This is a service request, not a confirmed appointment.',
-      'Sent from the Dhanlaxmi RO website. Please contact the customer directly; replying to this notification goes to the business inbox.',
+      'Sent from the New Jaiswal Technology website. Please contact the customer directly; replying to this notification goes to the business inbox.',
     ].join('\n'),
     html: `<!doctype html>
 <html lang="en">
@@ -69,7 +69,7 @@ export function buildEnquiryEmail(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>New enquiry · Dhanlaxmi RO</title>
+  <title>New enquiry · New Jaiswal Technology</title>
   <style>
     body, table, td, a { -webkit-text-size-adjust:100%; }
     table { border-collapse:collapse; }
@@ -129,11 +129,11 @@ export function buildEnquiryEmail(
       </td></tr>
       <tr><td class="panel-pad" bgcolor="#f8faf9" style="padding:23px 40px;border-top:1px solid #e6ecee;">
         <p style="margin:0 0 5px;font-family:Georgia,'Times New Roman',serif;font-size:18px;color:#102d3b;">Every drop, a fresh start.</p>
-        <p style="margin:0;font-size:11px;line-height:19px;color:#71858e;">Dhanlaxmi RO · Sales, service &amp; repair · Jaipur</p>
+        <p style="margin:0;font-size:11px;line-height:19px;color:#71858e;">New Jaiswal Technology · Sales, service &amp; repair · Jaipur</p>
       </td></tr>
     </table>
     <!--[if mso]></td></tr></table><![endif]-->
-    <table role="presentation" width="100%" style="max-width:600px;"><tr><td align="center" style="padding:20px 22px 0;font-size:10px;line-height:18px;color:#7a8d96;">Sent from your Dhanlaxmi RO website.<br>Contact the customer directly. Replies to this notification go to the business inbox.</td></tr></table>
+    <table role="presentation" width="100%" style="max-width:600px;"><tr><td align="center" style="padding:20px 22px 0;font-size:10px;line-height:18px;color:#7a8d96;">Sent from your New Jaiswal Technology website.<br>Contact the customer directly. Replies to this notification go to the business inbox.</td></tr></table>
   </td></tr></table>
 </body>
 </html>`,

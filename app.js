@@ -40,7 +40,7 @@ export function createApp({ sendEnquiry }) {
     if (!/^[6-9]\d{9}$/.test(record.phone)) return res.status(400).json({ error: 'Please enter a valid 10-digit Indian mobile number.' })
     try {
       await sendEnquiry(record)
-      res.status(200).json({ message: 'Your enquiry has been sent to Dhanlaxmi RO.' })
+      res.status(200).json({ message: 'Your enquiry has been sent to New Jaiswal Technology.' })
     } catch (error) {
       console.error('Enquiry email failed:', error.code || 'SMTP_ERROR')
       res.status(502).json({ error: 'We could not send your enquiry. Please try again or call +91 77426 12442.' })

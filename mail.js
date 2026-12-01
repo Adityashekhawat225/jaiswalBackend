@@ -28,7 +28,7 @@ export function createMailer() {
     verify: () => transporter.verify(),
     async sendEnquiry(record) {
       const result = await transporter.sendMail({
-        from: { name: 'Dhanlaxmi RO Website', address: user },
+        from: { name: 'New Jaiswal Technology Website', address: user },
         to: process.env.ENQUIRY_TO || user,
         ...buildEnquiryEmail(record),
       })
