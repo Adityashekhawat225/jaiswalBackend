@@ -34,10 +34,10 @@ Confirm Node is installed at `/usr/bin/node`; otherwise update `ExecStart` in th
 sudo systemctl daemon-reload
 sudo systemctl enable --now dhanlaxmi-ro
 sudo systemctl status dhanlaxmi-ro
-curl -f http://127.0.0.1:3001/api/health
+curl -f http://127.0.0.1:3009/api/health
 ```
 
-The supplied service binds Node to loopback and configures one trusted Nginx proxy. Do not expose port 3001 publicly. This proxy configuration assumes Nginx receives requests directly; re-evaluate trusted proxy handling if you add a CDN or another load balancer.
+The supplied service binds Node to loopback and configures one trusted Nginx proxy. Do not expose port 3009 publicly. This proxy configuration assumes Nginx receives requests directly; re-evaluate trusted proxy handling if you add a CDN or another load balancer.
 
 ## 3. HTTPS
 
@@ -63,7 +63,7 @@ After uploading the updated backend, restart it with `sudo systemctl restart dha
 
 ### aaPanel: live preflight returns 404 with no CORS header
 
-Open Website → api.dhanlaxmiro.services → Config. Inside its HTTPS `server` block, paste the contents of `aapanel-api-location.conf`, replacing any existing `/api/` location. Keep existing SSL and other site configuration. Set its upstream port to the actual Node app port shown in aaPanel (the repository default is 3001). Save, test with `nginx -t` and reload Nginx. The supplied full VPS config includes this file from the repository deployment path; adjust the include path when installing elsewhere.
+Open Website → api.dhanlaxmiro.services → Config. Inside its HTTPS `server` block, paste the contents of `aapanel-api-location.conf`, replacing any existing `/api/` location. Keep existing SSL and other site configuration. Set its upstream port to the actual Node app port shown in aaPanel (the repository default is 3009). Save, test with `nginx -t` and reload Nginx. The supplied full VPS config includes this file from the repository deployment path; adjust the include path when installing elsewhere.
 
 This block answers OPTIONS with 204 directly and adds exactly one set of CORS headers on success and error responses. It hides upstream CORS headers to prevent duplication and omits Origin on the server-to-server hop so an older Express origin allowlist cannot reject the public endpoint. Email sending still uses the existing Node/Nodemailer backend. If another Nginx layer adds CORS headers, remove that duplicate configuration.
 

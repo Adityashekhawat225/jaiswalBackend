@@ -17,7 +17,7 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-Production enquiry forms use `https://api.dhanlaxmiro.services/api/enquiries`. Local development submits to `/api/enquiries` through Vite, which proxies to the same live backend without forwarding the browser Origin header. Set `VITE_API_URL` in `frontend/.env.local` to change the backend origin, then restart Vite or rebuild. For a local backend, use `VITE_API_URL=http://localhost:3001`. Existing SMTP settings are in `backend/.env`; a new installation can use `backend/.env.example`.
+Production enquiry forms use `https://api.dhanlaxmiro.services/api/enquiries`. Local development submits to `/api/enquiries` through Vite, which proxies to the same live backend without forwarding the browser Origin header. Set `VITE_API_URL` in `frontend/.env.local` to change the backend origin, then restart Vite or rebuild. For a local backend, use `VITE_API_URL=http://localhost:3009`. Existing SMTP settings are in `backend/.env`; a new installation can use `backend/.env.example`.
 
 For production, run `npm.cmd run build` in `frontend`, then `npm.cmd start` in `backend`. The backend serves the built website and API.
 

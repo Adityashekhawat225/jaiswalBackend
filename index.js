@@ -5,7 +5,7 @@ const mailer = createMailer()
 try {
   await mailer.verify()
   console.log('Gmail SMTP connection verified.')
-  const port = Number(process.env.PORT || 3001)
+  const port = Number(process.env.PORT || 3009)
   createApp({ sendEnquiry: record => mailer.sendEnquiry(record) }).listen(port, process.env.HOST || '127.0.0.1', () => {
     console.log(`New Jaiswal Technology server ready on port ${port}`)
   })
